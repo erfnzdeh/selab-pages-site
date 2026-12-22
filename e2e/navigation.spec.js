@@ -20,6 +20,7 @@ test('a visitor goes through every page', async ({ page }) => {
   await page.getByRole('navigation').getByRole('link', { name: 'استقرار و بازگشت' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('استقرار و بازگشت');
   await expect(page.getByRole('listitem')).toHaveCount(3);
+  await expect(page.getByRole('heading', { name: 'چرا کامیت، نه latest؟' })).toBeVisible();
 
   // With a wrong base path the page's script, style or font would be a 404.
   expect(missing).toEqual([]);
